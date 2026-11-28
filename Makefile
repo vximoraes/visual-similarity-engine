@@ -1,4 +1,4 @@
-.PHONY: check lint format typecheck test migrate api worker clusterizar imagenet importar avaliar
+.PHONY: check lint format typecheck test migrate api worker clusterizar imagenet importar avaliar benchmark
 
 # Pasta do conjunto de avaliação (uma subpasta por categoria)
 PASTA ?= assets
@@ -41,3 +41,8 @@ importar:
 
 avaliar:
 	uv run python -m app.jobs.avaliar $(PASTA)
+
+# Imagens/s do CLIP por LOTE_MAX e TORCH_THREADS (docs/desempenho.md)
+benchmark:
+	uv run python -m app.jobs.benchmark $(PASTA)
+
