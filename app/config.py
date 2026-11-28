@@ -31,7 +31,7 @@ class Config(BaseSettings):
     lote_espera_ms: int = 200
 
     # Busca: ef_search do HNSW (maior = mais preciso e mais lento) e TTL do cache
-    hnsw_ef_search: int = 64
+    hnsw_ef_search: int = 100
     cache_ttl_similares: int = 300
     cache_ttl_texto: int = 86_400
 
