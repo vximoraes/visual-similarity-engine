@@ -16,6 +16,7 @@ Atende em `/api/similar` atrás do gateway (porta `8000`) e consome `image.proce
 | [docs/banco.md](docs/banco.md) | Modelo do banco vetorial e índices |
 | [docs/clusterizacao.md](docs/clusterizacao.md) | Como k, centroides e rótulos são escolhidos |
 | [docs/avaliacao.md](docs/avaliacao.md) | Base de imagens do professor, importação e qualidade medida (precisão@10) |
+| [docs/desempenho.md](docs/desempenho.md) | Benchmark do worker, recall do HNSW e teste de carga: de onde vêm os padrões do `.env.example` |
 | [docs/pendencias.md](docs/pendencias.md) | Decisões em aberto do grupo (busca por texto em português) |
 
 ## Stack
@@ -70,6 +71,8 @@ Documentadas no [.env.example](.env.example). Principais: `POSTGRES_URL`, `REDIS
 | `make imagenet ZIP=<zip>` | Extrai a base do professor (3.923 imagens do ImageNet) em `assets/<categoria>/` |
 | `make importar` | Importa `assets/` direto no banco, sem fila nem storage; gera `assets/indice.json` |
 | `make avaliar` | Precisão@10 dos semelhantes e da busca por texto; gera `assets/relatorio.html` |
+| `make benchmark` | Imagens/s do CLIP por `LOTE_MAX` e `TORCH_THREADS` |
+| `make recall` | recall@30 e latência do HNSW por `hnsw.ef_search` em 100 mil vetores sintéticos |
 
 Os testes usam Postgres, Redis e RabbitMQ reais e o CLIP de verdade (`docker compose up -d` e um broker
 na 5672 antes de `make test`). Eles limpam as tabelas no início: depois deles, rode `make importar` de novo

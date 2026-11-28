@@ -92,17 +92,19 @@ sequenceDiagram
 
 ## Desempenho
 
+Valores medidos e justificados em [desempenho.md](desempenho.md).
+
 | Ponto | Como |
 |---|---|
 | Inferência | Lote de até `LOTE_MAX` imagens numa só chamada do CLIP; `torch.inference_mode()`; threads em `TORCH_THREADS` |
 | Modelo | Carregado uma vez por processo; pesos dentro da imagem Docker |
 | Entrada | Thumbnail 224x224 já no tamanho do CLIP: download pequeno, sem resize caro |
 | Busca por texto | Consulta traduzida para inglês por um MarianMT local (~85 ms) antes do encoder do CLIP (~25 ms); o vetor fica 1 dia no Redis |
-| Busca | Índice **HNSW** (`vector_cosine_ops`, m=16, ef_construction=64); `hnsw.ef_search` configurável |
+| Busca | Índice **HNSW** (`vector_cosine_ops`, m=16, ef_construction=64); `hnsw.ef_search` = 100 (recall@30 de 0,984 em 100 mil vetores, ~4 ms) |
 | Cache | Redis: semelhantes por imagem (TTL 5 min, invalidado quando o vetor muda ou é apagado) e vetor de cada busca de texto (TTL 1 dia). Redis fora do ar não derruba nada |
 | Categorias | Imagem nova é classificada na hora pelo centroide mais próximo (produto interno com k vetores em memória); o k-means pesado roda sob demanda ou quando o worker pede (N imagens novas ou X horas) |
 | Filas | Canais separados: o prefetch do lote (`LOTE_MAX*2`) não trava exclusões nem o k-means |
-| Escala | Mais réplicas do worker dividem a fila; a trava `pg_try_advisory_xact_lock` garante um k-means por vez |
+| Escala | Um processo da API satura um núcleo em ~150-200 req/s nas rotas com banco (o custo é o Python, não o HNSW); 2 processos (`WEB_CONCURRENCY=2`) dão +31% a +47%, a ~1,45 GB cada. Mais réplicas do worker (~16 imagens/s cada) dividem a fila; a trava `pg_try_advisory_xact_lock` garante um k-means por vez |
 
 ## Decisões
 
