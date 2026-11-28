@@ -3,9 +3,11 @@ Integração com dependências reais (Postgres + pgvector, Redis, RabbitMQ), sem
 Auth e as thumbnails do storage são servidos por HTTP de verdade em portas locais.
 """
 
+import asyncio
 import io
 import json
 import os
+import sys
 import threading
 import time
 import uuid
@@ -39,6 +41,20 @@ from app.db import Sessao  # noqa: E402
 from app.main import app  # noqa: E402
 
 CHAVE = Ed25519PrivateKey.generate()
+
+
+if sys.platform == "win32":
+
+    @pytest.fixture(scope="session")
+    def event_loop_policy() -> asyncio.AbstractEventLoopPolicy:
+        """
+        No Windows o psycopg async não roda no ProactorEventLoop (padrão); ver app.db.rodar. O hook
+        de loop factories do pytest-asyncio só cobre testes async, e a fixture de sessão
+        banco_limpo também roda antes dos testes síncronos, então a troca é pela política.
+        """
+        return asyncio.WindowsSelectorEventLoopPolicy()
+
+
 MIDIA: dict[str, bytes] = {}
 
 

@@ -24,7 +24,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from app import avaliacao, clip_model, repository, traducao
-from app.db import Sessao
+from app.db import Sessao, rodar
 from app.jobs.importar import ler_indice
 
 log = logging.getLogger(__name__)
@@ -274,4 +274,4 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="Precisão@10 dos semelhantes e da busca por texto")
     parser.add_argument("pasta", type=Path, nargs="?", default=Path("assets"))
-    asyncio.run(executar(parser.parse_args().pasta))
+    rodar(executar(parser.parse_args().pasta))

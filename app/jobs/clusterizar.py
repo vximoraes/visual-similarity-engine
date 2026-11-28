@@ -16,7 +16,7 @@ from sqlalchemy import func, select, text, update
 
 from app import clip_model, clusterizacao, repository
 from app.config import config
-from app.db import Sessao
+from app.db import Sessao, rodar
 from app.models import Cluster, EmbeddingImagem, ExecucaoClusterizacao
 
 log = logging.getLogger(__name__)
@@ -149,4 +149,4 @@ async def executar(forcar: bool = False) -> uuid.UUID | None:
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    asyncio.run(executar(forcar=True))
+    rodar(executar(forcar=True))
