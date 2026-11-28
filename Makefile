@@ -1,4 +1,4 @@
-.PHONY: check lint format typecheck test migrate api worker clusterizar imagenet importar avaliar benchmark
+.PHONY: check lint format typecheck test migrate api worker clusterizar imagenet importar avaliar benchmark recall
 
 # Pasta do conjunto de avaliação (uma subpasta por categoria)
 PASTA ?= assets
@@ -46,3 +46,6 @@ avaliar:
 benchmark:
 	uv run python -m app.jobs.benchmark $(PASTA)
 
+# recall@30 e latência do HNSW por hnsw.ef_search numa base sintética (docs/desempenho.md)
+recall:
+	uv run python -m app.jobs.recall_hnsw
