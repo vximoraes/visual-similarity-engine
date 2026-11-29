@@ -25,7 +25,7 @@ from sqlalchemy import delete
 
 from app import cache, clip_model, repository
 from app.config import config
-from app.db import Sessao
+from app.db import Sessao, rodar
 from app.models import EmbeddingImagem
 from app.worker import Centroides
 
@@ -218,4 +218,4 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     parser = argparse.ArgumentParser(description="Importa <pasta>/<categoria>/*.jpg no banco")
     parser.add_argument("pasta", type=Path)
-    asyncio.run(executar(parser.parse_args().pasta))
+    rodar(executar(parser.parse_args().pasta))

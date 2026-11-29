@@ -26,7 +26,7 @@ from PIL import Image, UnidentifiedImageError
 
 from app import cache, clip_model, clusterizacao, repository
 from app.config import config
-from app.db import Sessao
+from app.db import Sessao, rodar
 from app.jobs import clusterizar
 from app.rabbit import (
     FILA_CLUSTERIZAR,
@@ -277,4 +277,4 @@ if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
-    asyncio.run(principal())
+    rodar(principal())
